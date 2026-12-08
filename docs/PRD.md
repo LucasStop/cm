@@ -1,32 +1,27 @@
 # PRD — cm
 
-CLI em Node/TypeScript que lê o diff em stage e sugere mensagens de commit em Conventional Commits PT-BR.
+CLI em Node/TypeScript que lê o diff em stage e sugere a mensagem de commit em Conventional Commits PT-BR.
 
 ## Problem Statement
-Escrever mensagens de commit padronizadas em Conventional Commits em PT-BR a partir do diff em stage consome tempo no fluxo diário.
+Escrever mensagens de commit padronizadas a partir do diff em stage consome tempo no fluxo diário.
 
 ## Solution
-CLI em Node/TypeScript que lê o diff em stage e chama o Claude Code em modo headless (`claude -p`) para sugerir a mensagem de commit.
+O `cm` envia o diff em stage ao Claude Code headless (`claude -p`), mostra a mensagem e commita só com confirmação.
 
 ## User Stories
-Cada história tem critério de aceite, que vira teste (ver [TESTING.md](TESTING.md), seção Rastreabilidade).
 
 | ID | História | Critério de aceite (dado / quando / então) |
 |---|---|---|
-| US-01 | Como <papel>, quero <ação>, para <benefício> | Dado <contexto>, quando <ação>, então <resultado> |
+| US-01 | Como dev, quero uma mensagem sugerida | Dado um diff em stage, quando rodo `cm`, então vejo `tipo(escopo): resumo` e um corpo com o porquê, em PT-BR. |
+| US-02 | Como dev, quero decidir antes do commit | Dada a sugestão, quando respondo `s`, então o commit é criado com ela; qualquer outra resposta, ou sem terminal interativo, não commita. |
+| US-03 | Como dev, quero erro claro | Sem stage, o `cm` avisa e não chama o `claude`. Se o `claude` não existir, falhar, não tiver login ou devolver vazio, mostra o erro, sai com código diferente de 0 e não commita. |
 
 ## Implementation Decisions
-- Plataforma e stack: Node.js, TypeScript, npm (comandos do projeto com yarn)
-- Partes do sistema: ver [ARCHITECTURE.md](ARCHITECTURE.md).
-- Decisões técnicas e de produto: ver [decisoes.md](decisoes.md).
-
+- Node.js e TypeScript; instalação pelo GitHub, sem publicar no npm.
+- Usa a cota da assinatura, sem chave de API.
 
 ## Testing Decisions
-- Estratégia e matriz por parte: [TESTING.md](TESTING.md).
-- <PREENCHER: o que torna um bom teste aqui, módulos que merecem teste mais pesado>
+- Ver [TESTING.md](TESTING.md). O mais pesado é nunca commitar sem confirmação.
 
 ## Out of Scope
-- Descrição de PR a partir dos commits e do template do repo (v2).
-
-## Further Notes
-- Marco: Semana 2 — `cm` publicado em repo separado. Pronto quando: CLI com README e instalável.
+- Descrição de PR, escolha de idioma e configuração compartilhada de repositórios (v2).

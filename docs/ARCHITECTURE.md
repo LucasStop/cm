@@ -1,71 +1,26 @@
 # Arquitetura — cm
 
-Visão das partes do sistema e de como se conectam. Cada parte aqui ganha uma linha em [TESTING.md](TESTING.md). Decisões difíceis de reverter viram ADR em [adr/](adr/).
+Status: aprovada em 2026-12-08
 
-Status: <PREENCHER: rascunho | aprovada em AAAA-MM-DD>
+## Partes
 
-## 1. Contexto
-- O que o sistema faz: <PREENCHER: 2-3 linhas, ligando ao PRD>
-- Quem usa e quem integra: <PREENCHER: usuários, sistemas externos>
-- Restrições: <PREENCHER: prazo, custo, plataforma, LGPD, offline, desempenho>
+| Parte | Responsabilidade | Tecnologia | Depende de |
+|---|---|---|---|
+| CLI | Fluxo, confirmação, código de saída | Node.js 20+ | Git, Gerador |
+| Git | `git diff --staged` e `git commit -F -` | `node:child_process` | git |
+| Gerador | Montar o prompt e chamar o `claude -p` | `node:child_process` | Claude Code instalado e logado |
 
-## 2. Partes do sistema
+## Fluxo
+Lê o diff, chama o `claude`, mostra a mensagem, pergunta `[s/N]` e commita.
 
-Inventário. Marcar `-` quando a parte não existe.
+## Segurança
+- O diff sai da máquina para a Anthropic, pela assinatura do usuário. O README avisa.
+- O diff é conteúdo não confiável: o `claude` roda com `--tools ""`, `--strict-mcp-config` e `--no-session-persistence`, e o diff vai por stdin, sem shell.
+- A mensagem é mostrada inteira antes da confirmação, sem sequências de controle de terminal.
 
-| Parte | Responsabilidade | Tecnologia | Dono / pasta | Depende de | Dado sensível? |
-|---|---|---|---|---|---|
-| Interface (web / mobile / nativo) | <PREENCHER> | <PREENCHER> | <PREENCHER> | API | |
-| API / backend | | | | Domínio, Persistência | |
-| Domínio / regras de negócio | | | | | |
-| Persistência (banco, cache, arquivos) | | | | | |
-| Autenticação e permissões | | | | | |
-| Integrações externas | | | | | |
-| Jobs, filas, agendamentos | | | | | |
-| CLI / automações | | | | | |
-| Dados / ETL / ML | | | | | |
-| Infra, deploy e observabilidade | | | | | |
+## Decisões
+- Sem dependência de execução.
+- Diff acima de 200 KB é recusado com mensagem, em vez de truncado.
 
-## 3. Diagrama
-
-```mermaid
-flowchart LR
-  U[Usuário] --> UI[Interface]
-  UI --> API[API]
-  API --> D[Domínio]
-  D --> DB[(Banco)]
-  API --> EXT[Integração externa]
-```
-
-<PREENCHER: ajustar às partes reais.>
-
-## 4. Fluxos principais
-- <PREENCHER: fluxo 1, passo a passo entre as partes (liga a uma história do PRD)>
-
-## 5. Dados
-- Entidades principais e relações: <PREENCHER: ou link para schema/ERD>
-- Retenção, backup e migração: <PREENCHER>
-
-## 6. Segurança e privacidade
-- Autenticação / autorização: <PREENCHER>
-- Segredos: variáveis de ambiente, nunca no repositório. Lista em `.env.example`.
-- Dados pessoais e LGPD: <PREENCHER>
-
-## 7. Ambientes e deploy
-- Ambientes: <PREENCHER: local, preview por PR, produção>
-- Portas locais: painel `3000`, site `3001` (regra global).
-- Deploy: <PREENCHER>; rollback: <PREENCHER>.
-
-## 8. Qualidade e operação
-- Estratégia de testes: [TESTING.md](TESTING.md).
-- Observabilidade (logs, métricas, alertas): <PREENCHER>
-- Requisitos não funcionais com meta: <PREENCHER: desempenho, disponibilidade, acessibilidade>
-
-## 9. Riscos e dívida conhecida
-- <PREENCHER: risco, impacto, mitigação>
-
-## 10. Decisões (ADR)
-
-| ADR | Decisão | Status |
-|---|---|---|
-| [0001](adr/0001-exemplo.md) | <PREENCHER> | proposta |
+## Distribuição
+`yarn global add https://github.com/LucasStop/cm`; o script `prepare` compila na instalação.
