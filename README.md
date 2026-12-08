@@ -13,22 +13,25 @@ CLI em Node/TypeScript que lê o diff em stage e sugere mensagens de commit em C
 | [docs/API.md](docs/API.md) | Contrato da API, convenções, erros e versionamento |
 | [docs/DATA.md](docs/DATA.md) | Modelo de dados, migrações, retenção e backup |
 
-Perfil: back · Stack: <PREENCHER: stack>
+## Instalação
+Requer Node.js 20+, git, yarn e o [Claude Code](https://claude.com/claude-code) instalado e logado.
 
-## Requisitos
-- <PREENCHER: versões de runtime, ferramentas>
-
-## Começando
 ```bash
-<PREENCHER: instalar dependências>
-cp .env.example .env   # preencher valores; nunca commitar .env
-<PREENCHER: subir em dev>
+yarn global add https://github.com/LucasStop/cm
 ```
 
-## Testes
+## Uso
 ```bash
-<PREENCHER: testes>
-<PREENCHER: lint e typecheck>
+git add <arquivos>
+cm        # mostra a mensagem sugerida e pergunta: Commitar? [s/N]
+```
+
+**Privacidade:** o diff em stage é enviado à Anthropic pela sua assinatura. Não rode com segredos em stage.
+
+## Desenvolvimento
+```bash
+yarn install
+yarn typecheck && yarn lint && yarn test
 ```
 Detalhes em [docs/TESTING.md](docs/TESTING.md).
 
