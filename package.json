@@ -1,0 +1,29 @@
+{
+  "name": "@lucasstop/cm",
+  "version": "0.1.0",
+  "description": "Sugere commits em Conventional Commits PT-BR a partir do diff em stage",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "cm": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "prettier --check src package.json tsconfig.json",
+    "test": "tsc && node --test dist/cm.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "prettier": "^3",
+    "typescript": "^5"
+  }
+}

@@ -3,8 +3,8 @@
 Contexto do projeto para a CLI de IA. Regras globais em `~/.claude/CLAUDE.md` valem; aqui só o específico do repo. `CLAUDE.md` e `GEMINI.md` são symlinks para este arquivo.
 
 ## O que é
-CLI em Node/TypeScript (distribuído pelo npm; comandos do projeto com yarn) que lê o diff em stage e sugere commits em Conventional Commits PT-BR.
-Perfil: back · Stack: <PREENCHER: stack> (ver `.projeto.yml`)
+CLI em Node/TypeScript (instalado pelo GitHub; comandos do projeto com yarn) que lê o diff em stage e sugere commits em Conventional Commits PT-BR.
+Perfil: back · Stack: Node.js 20+ e TypeScript (ver `.projeto.yml`)
 
 ## Documentação (ler antes de mexer)
 - [docs/PRD.md](docs/PRD.md): problema, histórias e critérios de aceite
@@ -23,18 +23,17 @@ Perfil: back · Stack: <PREENCHER: stack> (ver `.projeto.yml`)
 - Sem UI própria: não há `design/`. O `DESIGN.md` cobre convenções de API, mensagens e documentação.
 
 ## Comandos
-- Instalar: `<PREENCHER: instalar dependências>`
-- Dev: `<PREENCHER: subir em dev>` (painel na porta 3000, site na 3001)
-- Build: `<PREENCHER: build>`
-- Testes: `<PREENCHER: testes>` · E2E: `N/A (sem UI; smoke pós-deploy)`
-- Lint/typecheck: `<PREENCHER: lint e typecheck>`
+- Instalar: `yarn install`
+- Build: `yarn build`
+- Testes: `yarn test`
+- Lint/typecheck: `yarn lint && yarn typecheck`
 
 ## Convenções
-- Stack não padronizada: preencher aqui estrutura de pastas e padrões. Para Laravel, Next.js ou Swift usar `--stack` no `novo-projeto.sh`.
-- <PREENCHER: convenções específicas deste projeto>
+- Fluxo em `src/cm.ts`; terminal e argumentos em `src/cli.ts`.
+- Sem dependência de execução.
 
 ## Notas do projeto
 - Brief do projeto: [docs/brief.md](docs/brief.md).
 - Decisões registradas: [docs/decisoes.md](docs/decisoes.md).
 - Chama o Claude Code em modo headless (`claude -p`) usando a cota da assinatura, sem API paga.
-- Distribuído pelo npm; comandos do projeto executados com yarn.
+- Instalado pelo GitHub; comandos do projeto executados com yarn.

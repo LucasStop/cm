@@ -11,11 +11,11 @@ Status: aprovada em 2026-12-08
 | Gerador | Montar o prompt e chamar o `claude -p` | `node:child_process` | Claude Code instalado e logado |
 
 ## Fluxo
-Lê o diff, chama o `claude`, mostra a mensagem, pergunta `[s/N]` e commita.
+Lê o diff, chama o `claude`, recusa saída fora de Conventional Commits, mostra a mensagem, pergunta `[s/N]` e commita.
 
 ## Segurança
 - O diff sai da máquina para a Anthropic, pela assinatura do usuário. O README avisa.
-- O diff é conteúdo não confiável: o `claude` roda com `--tools ""`, `--strict-mcp-config` e `--no-session-persistence`, e o diff vai por stdin, sem shell.
+- O diff é conteúdo não confiável: o `claude` roda com `--safe-mode` (sem hooks, plugins nem `CLAUDE.md`), `--tools ""`, `--strict-mcp-config` e `--no-session-persistence`, e o diff vai por stdin, sem shell.
 - A mensagem é mostrada inteira antes da confirmação, sem sequências de controle de terminal.
 
 ## Decisões
