@@ -12,7 +12,7 @@ Status: aprovada em 2026-12-08
 Estático: `tsc --noEmit`, `prettier --check` e gitleaks. O `claude` real nunca roda no CI. Sem gate de cobertura. Bug corrigido entra com teste de regressão.
 
 ## Rastreabilidade
-US-01 a US-03: testes de integração com o `claude` falso; US-01 também na checagem manual.
+US-01 a US-04: testes de integração com o `claude` falso; US-01 também na checagem manual.
 
 ## Comandos
 ```bash

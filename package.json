@@ -1,7 +1,7 @@
 {
   "name": "@lucasstop/cm",
-  "version": "0.1.0",
-  "description": "Sugere commits em Conventional Commits PT-BR a partir do diff em stage",
+  "version": "0.2.0",
+  "description": "Sugere commits em Conventional Commits a partir do diff em stage",
   "license": "MIT",
   "private": true,
   "type": "module",
