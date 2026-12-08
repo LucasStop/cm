@@ -1,4 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
+import { createInterface } from "node:readline/promises";
 
 const MAX_DIFF_BYTES = 200 * 1024;
 const SUBJECT =
@@ -21,10 +22,13 @@ export function clean(output: string): string {
     // terminal escape sequences and control characters, keeping \n and \t
     .replace(/\x1b\[[0-?]*[ -\/]*[@-~]/g, "")
     .replace(/[\x00-\x08\x0b-\x1f\x7f-\x9f]/g, "")
+    // bidirectional controls can reorder what the user reads before confirming
+    .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "")
     .trim()
     .replace(/^```[a-z]*\n([\s\S]*)\n```$/, "$1")
     .trim();
-  if (!SUBJECT.test(message)) {
+  const second = message.split("\n")[1];
+  if (!SUBJECT.test(message) || second?.trim()) {
     throw new Error(
       `O claude não devolveu uma mensagem em Conventional Commits:\n${message || "(vazio)"}`,
     );
@@ -58,6 +62,23 @@ function suggest(diff: string): string {
   return clean(result.stdout);
 }
 
+/** Ctrl+C and Ctrl+D count as "no". */
+export async function ask(
+  input: NodeJS.ReadableStream,
+  output: NodeJS.WritableStream,
+): Promise<string> {
+  const prompt = createInterface({ input, output });
+  const closed = new Promise<string>((resolve) =>
+    prompt.once("close", () => resolve("")),
+  );
+  try {
+    const answer = prompt.question("Commitar? [s/N] ").catch(() => "");
+    return await Promise.race([answer, closed]);
+  } finally {
+    prompt.close();
+  }
+}
+
 /** `confirm` is undefined without an interactive terminal: never commit then. */
 export async function run(
   confirm: (() => Promise<string>) | undefined,
@@ -77,7 +98,7 @@ export async function run(
   if (stagedDiff() !== diff) {
     throw new Error("O stage mudou desde a sugestão. Rode o cm de novo.");
   }
-  execFileSync("git", ["commit", "-F", "-"], {
+  execFileSync("git", ["commit", "--cleanup=whitespace", "-F", "-"], {
     input: message,
     stdio: ["pipe", "inherit", "inherit"],
   });

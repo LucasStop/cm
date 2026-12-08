@@ -10,8 +10,9 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
+import { PassThrough } from "node:stream";
 import { after, beforeEach, test } from "node:test";
-import { clean, run } from "./cm.js";
+import { ask, clean, run } from "./cm.js";
 
 const root = process.cwd();
 const path = process.env.PATH;
@@ -97,7 +98,11 @@ test("US-01: diff goes by stdin and claude runs without tools", async () => {
   assert.match(call.input, /\+segredo-no-diff/);
   assert.ok(!call.args.join(" ").includes("segredo-no-diff"));
   assert.equal(call.args[call.args.indexOf("--tools") + 1], "");
-  for (const flag of ["--safe-mode", "--strict-mcp-config"]) {
+  for (const flag of [
+    "--safe-mode",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+  ]) {
     assert.ok(call.args.includes(flag));
   }
 });
@@ -135,4 +140,27 @@ test("US-03: claude failure, empty or off-format never commits", async () => {
 
 test("clean strips fences and terminal escapes", () => {
   assert.equal(clean("```\nfix: a\x1b[2K\x07\n```\n"), "fix: a");
+});
+
+test("regression: body glued to the subject is refused", () => {
+  assert.throws(() => clean("fix: a\ncorpo"), /Conventional/);
+});
+
+test("regression: bidirectional controls are removed", () => {
+  assert.equal(clean("fix: a\u202eb\u2066"), "fix: ab");
+});
+
+test("regression: commit.cleanup=strip keeps approved # lines", async () => {
+  git("config", "commit.cleanup", "strip");
+  stage("x\n");
+  process.env.FAKE_OUTPUT = "fix: a\n\n# mantida\n";
+  await run(answer("s"), silent);
+  assert.match(git("log", "-1", "--format=%B"), /^# mantida$/m);
+});
+
+test("regression: closing the prompt counts as no", async () => {
+  const input = new PassThrough();
+  const pending = ask(input, new PassThrough());
+  input.end();
+  assert.equal(await pending, "");
 });

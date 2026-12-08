@@ -1,18 +1,7 @@
 #!/usr/bin/env node
-import { createInterface } from "node:readline/promises";
-import { run } from "./cm.js";
+import { ask, run } from "./cm.js";
 
-async function confirm(): Promise<string> {
-  const prompt = createInterface({
-    input: process.stdin,
-    output: process.stdout,
-  });
-  try {
-    return await prompt.question("Commitar? [s/N] ");
-  } finally {
-    prompt.close();
-  }
-}
+const confirm = () => ask(process.stdin, process.stdout);
 
 const args = process.argv.slice(2);
 if (args.length > 0) {
