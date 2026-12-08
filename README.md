@@ -1,6 +1,6 @@
 # cm
 
-CLI em Node/TypeScript que lê o diff em stage e sugere mensagens de commit em Conventional Commits PT-BR.
+CLI em Node/TypeScript que lê o diff em stage e sugere mensagens de commit em Conventional Commits, em PT-BR por padrão.
 
 ## Documentação
 | Documento | Para quê |
@@ -20,10 +20,19 @@ Requer Node.js 20+, git, yarn e o [Claude Code](https://claude.com/claude-code) 
 yarn global add https://github.com/LucasStop/cm
 ```
 
+Se aparecer `command not found: cm`, ponha os binários do yarn no `PATH`: `export PATH="$(yarn global bin):$PATH"` no `~/.zshrc`.
+
 ## Uso
 ```bash
 git add <arquivos>
 cm        # mostra a mensagem sugerida e pergunta: Commitar? [s/N]
+```
+
+### Configuração (opcional)
+```bash
+git config --global cm.lang en    # idioma padrão; sem configurar: pt-BR
+git config cm.lang pt-BR          # exceção neste repositório
+git config cm.trailer "Co-authored-by: Nome <email>"   # anexado à mensagem
 ```
 
 **Privacidade:** o diff em stage é enviado à Anthropic pela sua assinatura. Não rode com segredos em stage.

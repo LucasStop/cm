@@ -20,6 +20,7 @@ Lê o diff, chama o `claude`, recusa saída fora de Conventional Commits, mostra
 
 ## Decisões
 - Sem dependência de execução.
+- Configuração em `git config` (`cm.lang`, `cm.trailer`), sem arquivo próprio; local vale sobre global.
 - Diff acima de 200 KB é recusado com mensagem, em vez de truncado.
 
 ## Distribuição
